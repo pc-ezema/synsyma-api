@@ -98,6 +98,10 @@ class PublicJoinController extends Controller
             throw ValidationException::withMessages(['documents' => 'Upload your CV.']);
         }
 
+        if (($data['type'] ?? null) === 'individual' && empty($data['shifts'])) {
+            throw ValidationException::withMessages(['shifts' => 'Choose at least one shift.']);
+        }
+
         $campaign = ! empty($data['ref'])
             ? ContractorCampaign::where('code', $data['ref'])->where('is_active', true)->first()
             : null;

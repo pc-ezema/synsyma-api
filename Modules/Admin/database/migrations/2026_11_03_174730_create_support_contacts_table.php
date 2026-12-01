@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('type', 16);              // phone | email | whatsapp
             $table->string('label', 60)->nullable(); // e.g. "Customer care"
-            $table->string('value', 120);
+            $table->string('value', 255);
             $table->boolean('is_active')->default(true);
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamps();

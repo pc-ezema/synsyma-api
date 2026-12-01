@@ -31,6 +31,12 @@ class Contractor extends Model
     /** Bump this when the wording of the tax / background-check agreement changes. */
     public const CONSENT_VERSION = '2026-11';
 
+    public const SHIFTS = [
+        'morning'   => 'Morning shift (7:00 AM - 3:00 PM)',
+        'evening'   => 'Evening shift (3:00 PM - 11:00 PM)',
+        'overnight' => 'Overnight shift (11:00 PM - 7:00 AM)',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -45,6 +51,7 @@ class Contractor extends Model
         'tax_ack_at' => 'datetime',
         'background_consent_at' => 'datetime',
         'background_checked_at' => 'datetime',
+        'shifts' => 'array',
     ];
 
     // Automatically generate when creating a new record
@@ -124,6 +131,7 @@ class Contractor extends Model
             'status' => $this->status,
             'campaign_name' => $this->campaign?->name,
             'source' => $this->source,
+            'shifts' => $this->shifts ?? [],
             'categories_count' => $this->categories_count ?? null,
             'created_at' => $this->created_at?->toIso8601String(),
         ];

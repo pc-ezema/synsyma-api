@@ -113,6 +113,10 @@ class SyncPermissionsTableSeeder extends Seeder
         // Settings
         'settings.view'             => 'See the settings',
         'settings.manage'           => 'Manage the business details, booking time rules, default settings and support contacts',
+
+        // Trainings
+        'trainings.view'            => 'See the list of trainings',
+        'trainings.manage'          => 'Add, edit or delete a training',
     ];
 
     /**

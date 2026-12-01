@@ -36,6 +36,8 @@ trait ContractorRules
             'areas' => ['sometimes', 'array', 'max:30'],
             'areas.*.region' => ['required', 'string', 'min:2', 'max:80'],
             'areas.*.city' => ['nullable', 'string', 'max:80'],
+            'shifts' => ['sometimes', 'nullable', 'array', 'max:3'],
+            'shifts.*' => ['string', Rule::in(array_keys(Contractor::SHIFTS))],
         ];
     }
 
@@ -64,6 +66,14 @@ trait ContractorRules
         }
         if (isset($data['postal_code'])) {
             $data['postal_code'] = strtoupper(trim($data['postal_code']));
+        }
+
+        if (array_key_exists('shifts', $data)) {
+            $data['shifts'] = array_values(array_unique($data['shifts'] ?? []));
+        }
+        // a company has no shifts
+        if (($data['type'] ?? null) === 'company') {
+            $data['shifts'] = [];
         }
 
         return $data;

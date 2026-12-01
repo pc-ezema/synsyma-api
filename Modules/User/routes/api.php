@@ -25,6 +25,7 @@ Route::prefix('v1/users')->middleware(['auth:sanctum', EnsureUser::class])->grou
     Route::get('home', [HomeController::class, 'summary']);
 
     Route::get('support/contacts', [UserController::class, 'contacts']);
+    Route::get('support/social', [UserController::class, 'social']);
     Route::delete('account', [UserController::class, 'destroy'])->middleware('throttle:5,1');
     Route::get('categories', [CatalogController::class, 'categories']);
     Route::get('services', [CatalogController::class, 'index']);
@@ -75,6 +76,7 @@ Route::prefix('v1/users')->middleware(['auth:sanctum', EnsureUser::class])->grou
     Route::get('address-search', [AddressController::class, 'search'])->middleware('throttle:60,1');
 });
 Route::get('v1/public/support-contacts', [UserController::class, 'contacts'])->middleware('throttle:60,1');
+Route::get('v1/public/social-links', [UserController::class, 'social'])->middleware('throttle:60,1');
 Route::post('v1/webhooks/stripe', [StripeWebhookController::class, 'handle']);
 Route::post('v1/webhooks/paypal', [PayPalController::class, 'webhook']);
 Route::get('v1/paypal/return', [PayPalController::class, 'approved'])->name('paypal.return');

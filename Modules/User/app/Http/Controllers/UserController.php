@@ -54,16 +54,29 @@ class UserController extends Controller
         return response()->json(['message' => 'Your account has been deleted.', 'data' => []]);
     }
 
-    public function contacts(): JsonResponse
+     public function contacts(): JsonResponse
     {
-        $rows = SupportContact::query()->where('is_active', true)
+        $rows = SupportContact::query()->where('is_active', true)->whereIn('type', SupportContact::DIRECT)
             ->orderBy('type')->orderBy('sort_order')->orderBy('created_at')->get();
-
+ 
         return response()->json(['data' => $rows->map(fn (SupportContact $c) => [
             'id' => $c->id,
             'type' => $c->type,
             'label' => $c->label,
             'value' => $c->value,
         ])->values()]);
+    }
+ 
+    public function social(): JsonResponse
+    {
+        $rows = SupportContact::query()->where('is_active', true)->whereIn('type', SupportContact::SOCIAL)
+            ->orderBy('sort_order')->orderBy('created_at')->get();
+ 
+        return response()->json(['data' => $rows->map(fn (SupportContact $c) => [
+            'id' => $c->id,
+            'type' => $c->type,
+            'label' => $c->label,
+            'url' => $c->value,
+        ])->values()])->header('Cache-Control', 'public, max-age=60');
     }
 }

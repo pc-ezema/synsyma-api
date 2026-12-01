@@ -18,6 +18,7 @@ use Modules\Admin\Http\Controllers\AdminPromoCodeController;
 use Modules\Admin\Http\Controllers\AdminQuoteController;
 use Modules\Admin\Http\Controllers\AdminReviewController;
 use Modules\Admin\Http\Controllers\AdminSettingController;
+use Modules\Admin\Http\Controllers\AdminTrainingController;
 use Modules\Admin\Http\Controllers\AdminUserController;
 use Modules\Admin\Http\Controllers\AdminUserEmailController;
 use Modules\Admin\Http\Controllers\AuthController;
@@ -28,6 +29,7 @@ use Modules\Admin\Http\Controllers\DashboardController;
 use Modules\Admin\Http\Controllers\PublicAddressSearchController;
 use Modules\Admin\Http\Controllers\PublicJoinController;
 use Modules\Admin\Http\Controllers\PublicStatsController;
+use Modules\Admin\Http\Controllers\PublicTrainingController;
 use Modules\Admin\Http\Controllers\ServiceCategoryController;
 use Modules\Admin\Http\Controllers\ServiceController;
 use Modules\Admin\Http\Controllers\SupportContactController;
@@ -248,6 +250,11 @@ Route::prefix('v1/admin')->group(function () {
 
         Route::get('app-versions', [AdminAppVersionController::class, 'show'])->middleware('permission:settings.view');
         Route::put('app-versions/{platform}', [AdminAppVersionController::class, 'update'])->middleware('permission:settings.manage');
+
+        Route::get('trainings', [AdminTrainingController::class, 'index'])->middleware('permission:trainings.view');
+        Route::post('trainings', [AdminTrainingController::class, 'store'])->middleware('permission:trainings.manage');
+        Route::patch('trainings/{id}', [AdminTrainingController::class, 'update'])->middleware('permission:trainings.manage');
+        Route::delete('trainings/{id}', [AdminTrainingController::class, 'destroy'])->middleware('permission:trainings.manage');
     });
 
     Route::get('public/login-stats', [PublicStatsController::class, 'loginStats'])->middleware('throttle:30,1');
@@ -257,4 +264,5 @@ Route::prefix('v1/admin')->group(function () {
         Route::post('apply', [PublicJoinController::class, 'apply'])->middleware('throttle:6,1');
     });
     Route::get('public/join/address-search', PublicAddressSearchController::class)->middleware('throttle:60,1');
+    Route::get('public/trainings', [PublicTrainingController::class, 'index'])->middleware('throttle:120,1');
 });
