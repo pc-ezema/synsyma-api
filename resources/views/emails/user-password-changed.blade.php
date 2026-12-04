@@ -31,7 +31,7 @@
           @endif
           <tr><td style="{{ sprintf($label, $i === 0 ? '18px' : '14px') }}">{{ $row[0] }}</td></tr>
           <tr>
-            <td style="padding:0 22px {{ $loop->last ? '18px' : '14px' }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#04143B;">{{ $row[1] }}</td>
+            <td style="padding:0 22px {{ $loop->last ? '18px' : '14px' }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#011751;">{{ $row[1] }}</td>
           </tr>
         @endforeach
       </table>
@@ -45,7 +45,7 @@
         <tr>
           <td width="4" bgcolor="#00B32C" style="width:4px;background-color:#00B32C;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
           <td bgcolor="#F3FBF3" style="background-color:#F3FBF3;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#2F4A36;">
-            <strong style="color:#04143B;">If this was you, there is nothing to do.</strong>
+            <strong style="color:#011751;">If this was you, there is nothing to do.</strong>
             @if (!empty($signedOutOthers)) Your other devices were signed out, so you may need to sign in again there. @endif
           </td>
         </tr>
@@ -60,7 +60,7 @@
         <tr>
           <td width="4" bgcolor="#D92D4A" style="width:4px;background-color:#D92D4A;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
           <td bgcolor="#FFF4F6" style="background-color:#FFF4F6;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#5B2430;">
-            <strong style="color:#04143B;">Didn't do this?</strong>
+            <strong style="color:#011751;">Didn't do this?</strong>
             Someone else may have access to your account. Contact us right away so we can help you secure it.
           </td>
         </tr>

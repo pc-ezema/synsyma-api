@@ -31,7 +31,7 @@
 
           {{-- Header --}}
           <tr>
-            <td align="center" bgcolor="#04143B" style="background-color:#04143B;border-radius:20px 20px 0 0;padding:34px 24px 30px;">
+            <td align="center" bgcolor="#011751" style="background-color:#011751;border-radius:20px 20px 0 0;padding:34px 24px 30px;">
               <img src="{{ $logoUrl }}" width="132" alt="Synsyma"
                    style="display:block;border:0;outline:none;width:132px;max-width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;text-align:center;">
             </td>
@@ -53,7 +53,7 @@
                 </tr>
               </table>
 
-              <h1 class="h1" style="margin:20px 0 0;font-size:28px;line-height:34px;font-weight:800;color:#04143B;letter-spacing:-0.3px;">
+              <h1 class="h1" style="margin:20px 0 0;font-size:28px;line-height:34px;font-weight:800;color:#011751;letter-spacing:-0.3px;">
                 Your password was changed
               </h1>
 
@@ -72,14 +72,14 @@
                   <td style="padding:18px 22px 4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#5A6785;">When</td>
                 </tr>
                 <tr>
-                  <td style="padding:0 22px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#04143B;">{{ $changedAt }}</td>
+                  <td style="padding:0 22px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#011751;">{{ $changedAt }}</td>
                 </tr>
                 <tr><td style="padding:0 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#CFE0FF" style="height:1px;font-size:0;line-height:0;background-color:#CFE0FF;">&nbsp;</td></tr></table></td></tr>
                 <tr>
                   <td style="padding:14px 22px 4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#5A6785;">Device</td>
                 </tr>
                 <tr>
-                  <td style="padding:0 22px {{ !empty($ip) ? '14px' : '18px' }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#04143B;">{{ $device }}</td>
+                  <td style="padding:0 22px {{ !empty($ip) ? '14px' : '18px' }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#011751;">{{ $device }}</td>
                 </tr>
                 @if (!empty($ip))
                 <tr><td style="padding:0 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#CFE0FF" style="height:1px;font-size:0;line-height:0;background-color:#CFE0FF;">&nbsp;</td></tr></table></td></tr>
@@ -87,7 +87,7 @@
                   <td style="padding:14px 22px 4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#5A6785;">IP address</td>
                 </tr>
                 <tr>
-                  <td style="padding:0 22px 18px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:16px;line-height:24px;font-weight:700;color:#04143B;">{{ $ip }}</td>
+                  <td style="padding:0 22px 18px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:16px;line-height:24px;font-weight:700;color:#011751;">{{ $ip }}</td>
                 </tr>
                 @endif
               </table>
@@ -101,7 +101,7 @@
                 <tr>
                   <td width="4" bgcolor="#00B32C" style="width:4px;background-color:#00B32C;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
                   <td bgcolor="#F3FBF3" style="background-color:#F3FBF3;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#2F4A36;">
-                    <strong style="color:#04143B;">If this was you, there is nothing to do.</strong>
+                    <strong style="color:#011751;">If this was you, there is nothing to do.</strong>
                     @if (!empty($signedOutOthers)) Your other devices were signed out, so you may need to sign in again there. @endif
                   </td>
                 </tr>
@@ -116,7 +116,7 @@
                 <tr>
                   <td width="4" bgcolor="#D92D4A" style="width:4px;background-color:#D92D4A;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
                   <td bgcolor="#FFF4F6" style="background-color:#FFF4F6;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#5B2430;">
-                    <strong style="color:#04143B;">Didn't do this?</strong>
+                    <strong style="color:#011751;">Didn't do this?</strong>
                     Someone else may have your password. Contact a super admin right away so they can reset it and check your account.
                   </td>
                 </tr>
@@ -155,7 +155,7 @@
           {{-- Footer --}}
           <tr>
             <td align="center" style="padding:28px 24px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#5A6785;">
-              <strong style="color:#04143B;">{{config('app.name')}}</strong><br>
+              <strong style="color:#011751;">{{config('app.name')}}</strong><br>
               <span style="display:inline-block;margin-top:10px;">
                 Need help? <a href="mailto:{{ $supportEmail }}" style="color:#0057D9;text-decoration:underline;">{{ $supportEmail }}</a>
               </span><br>

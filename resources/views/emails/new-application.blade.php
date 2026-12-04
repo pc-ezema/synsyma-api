@@ -33,7 +33,7 @@
           @endif
           <tr><td style="{{ sprintf($label, $i === 0 ? '18px' : '14px') }}">{{ $row[0] }}</td></tr>
           <tr>
-            <td style="padding:0 22px {{ $loop->last ? '18px' : '14px' }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#04143B;overflow-wrap:anywhere;">{{ $row[1] }}</td>
+            <td style="padding:0 22px {{ $loop->last ? '18px' : '14px' }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#011751;overflow-wrap:anywhere;">{{ $row[1] }}</td>
           </tr>
         @endforeach
       </table>

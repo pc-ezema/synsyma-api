@@ -43,7 +43,7 @@
         <tr>
           <td width="4" bgcolor="#D92D4A" style="width:4px;background-color:#D92D4A;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
           <td bgcolor="#FFF4F6" style="background-color:#FFF4F6;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#5B2430;">
-            <strong style="color:#04143B;">Reason:</strong> {{ $reason }}
+            <strong style="color:#011751;">Reason:</strong> {{ $reason }}
           </td>
         </tr>
       </table>
@@ -60,9 +60,9 @@
           <td width="4" bgcolor="#00B32C" style="width:4px;background-color:#00B32C;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
           <td bgcolor="#F3FBF3" style="background-color:#F3FBF3;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#2F4A36;">
             @if ($event === 'applied')
-              <strong style="color:#04143B;">You do not need to do anything else for now.</strong>
+              <strong style="color:#011751;">You do not need to do anything else for now.</strong>
             @else
-              <strong style="color:#04143B;">Need to change your details?</strong> Reply to this email and our team will update them.
+              <strong style="color:#011751;">Need to change your details?</strong> Reply to this email and our team will update them.
             @endif
           </td>
         </tr>

@@ -31,7 +31,7 @@
 
           {{-- Header --}}
           <tr>
-            <td align="center" bgcolor="#04143B" style="background-color:#04143B;border-radius:20px 20px 0 0;padding:34px 24px 30px;">
+            <td align="center" bgcolor="#011751" style="background-color:#011751;border-radius:20px 20px 0 0;padding:34px 24px 30px;">
               <img src="{{ $logoUrl }}" width="132" alt="Synsyma"
                    style="display:block;border:0;outline:none;width:132px;max-width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;text-align:center;">
             </td>
@@ -53,7 +53,7 @@
                 </tr>
               </table>
 
-              <h1 class="h1" style="margin:20px 0 0;font-size:28px;line-height:34px;font-weight:800;color:#04143B;letter-spacing:-0.3px;">
+              <h1 class="h1" style="margin:20px 0 0;font-size:28px;line-height:34px;font-weight:800;color:#011751;letter-spacing:-0.3px;">
                 You have a new message
               </h1>
 
@@ -80,7 +80,7 @@
                     </table>
                   </td>
                   <td valign="middle" style="padding-left:12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-                    <div style="font-size:16px;line-height:22px;font-weight:700;color:#04143B;">{{ $customerName }}</div>
+                    <div style="font-size:16px;line-height:22px;font-weight:700;color:#011751;">{{ $customerName }}</div>
                     <div style="font-size:13px;line-height:20px;color:#5A6785;">{{ $sentAt }}</div>
                   </td>
                   <td align="right" valign="middle" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
@@ -99,7 +99,7 @@
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td width="4" bgcolor="#0066FF" style="width:4px;background-color:#0066FF;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
-                  <td bgcolor="#EEF4FF" style="background-color:#EEF4FF;border-radius:0 14px 14px 0;padding:18px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;color:#04143B;word-break:break-word;">
+                  <td bgcolor="#EEF4FF" style="background-color:#EEF4FF;border-radius:0 14px 14px 0;padding:18px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;color:#011751;word-break:break-word;">
                     {!! nl2br(e($preview)) !!}
                   </td>
                 </tr>
@@ -146,7 +146,7 @@
           {{-- Footer --}}
           <tr>
             <td align="center" style="padding:28px 24px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#5A6785;">
-              <strong style="color:#04143B;">{{config('app.name')}}</strong><br>
+              <strong style="color:#011751;">{{config('app.name')}}</strong><br>
               <span style="display:inline-block;margin-top:10px;">
                 Need help? <a href="mailto:{{ $supportEmail }}" style="color:#0057D9;text-decoration:underline;">{{ $supportEmail }}</a>
               </span><br>

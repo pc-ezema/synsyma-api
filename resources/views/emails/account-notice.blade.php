@@ -31,7 +31,7 @@
 
           {{-- Header --}}
           <tr>
-            <td align="center" bgcolor="#04143B" style="background-color:#04143B;border-radius:20px 20px 0 0;padding:34px 24px 30px;">
+            <td align="center" bgcolor="#011751" style="background-color:#011751;border-radius:20px 20px 0 0;padding:34px 24px 30px;">
               <img src="{{ $logoUrl }}" width="132" alt="{{ config('app.name') }}"
                    style="display:block;border:0;outline:none;width:132px;max-width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;text-align:center;">
             </td>
@@ -53,7 +53,7 @@
                 </tr>
               </table>
 
-              <h1 class="h1" style="margin:20px 0 0;font-size:28px;line-height:34px;font-weight:800;color:#04143B;letter-spacing:-0.3px;">
+              <h1 class="h1" style="margin:20px 0 0;font-size:28px;line-height:34px;font-weight:800;color:#011751;letter-spacing:-0.3px;">
                 {{ $heading }}
               </h1>
 
@@ -87,7 +87,7 @@
                 <tr>
                   <td width="4" bgcolor="#00B32C" style="width:4px;background-color:#00B32C;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td>
                   <td bgcolor="#F3FBF3" style="background-color:#F3FBF3;border-radius:0 12px 12px 0;padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#2F4A36;">
-                    <strong style="color:#04143B;">Not you?</strong>
+                    <strong style="color:#011751;">Not you?</strong>
                     Contact us right away at <a href="mailto:{{ $supportEmail }}" style="color:#0057D9;text-decoration:underline;">{{ $supportEmail }}</a> and we will secure your account.
                   </td>
                 </tr>
@@ -110,7 +110,7 @@
           {{-- Footer --}}
           <tr>
             <td align="center" style="padding:28px 24px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#5A6785;">
-              <strong style="color:#04143B;">{{ config('app.name') }}</strong><br>
+              <strong style="color:#011751;">{{ config('app.name') }}</strong><br>
               <span style="display:inline-block;margin-top:10px;">
                 Need help? <a href="mailto:{{ $supportEmail }}" style="color:#0057D9;text-decoration:underline;">{{ $supportEmail }}</a>
               </span><br>
