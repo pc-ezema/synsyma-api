@@ -8,12 +8,12 @@
 <link rel="icon" href="{{ config('app.logo_url', rtrim((string) config('app.url'), '/') . '/logo.png') }}">
 <title>Confirm your new email | {{ config('app.name') }}</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#F5F8FD;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#04143B}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#F5F8FD;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#011751}
   .card{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:36px 32px;text-align:center;box-shadow:0 20px 40px -20px rgba(4,20,59,.25)}
   .card img{width:120px;margin:0 auto 22px;display:block}
   h1{margin:0 0 12px;font-size:24px;line-height:30px;font-weight:800}
   p{margin:0 0 22px;font-size:16px;line-height:25px;color:#3B4A6B} p:last-child{margin-bottom:0}
-  .mail{font-weight:700;color:#04143B;overflow-wrap:anywhere}
+  .mail{font-weight:700;color:#011751;overflow-wrap:anywhere}
   button{appearance:none;border:0;cursor:pointer;background:#0057D9;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:14px 28px;border-radius:12px}
   button:hover{background:#004DC0} button:focus-visible{outline:3px solid #9CC0FF;outline-offset:2px}
   .ok{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:#E7F7EC;color:#00A82D;display:grid;place-items:center;font-size:30px;font-weight:700}
