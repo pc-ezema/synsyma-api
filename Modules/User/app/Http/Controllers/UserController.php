@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Modules\Admin\Models\OurWork;
 use Modules\Admin\Models\SupportContact;
 use Modules\Chat\Models\DeviceToken;
 use Modules\User\Models\AccountDeletion;
@@ -78,5 +79,18 @@ class UserController extends Controller
             'label' => $c->label,
             'url' => $c->value,
         ])->values()])->header('Cache-Control', 'public, max-age=60');
+    }
+
+    /** What the mobile app reads: active pairs that have both photos. */
+    public function published(): JsonResponse
+    {
+        $rows = OurWork::query()
+            ->where('is_active', true)
+            ->whereNotNull('before_path')
+            ->whereNotNull('after_path')
+            ->orderBy('sort_order')->orderByDesc('created_at')
+            ->get();
+
+        return response()->json(['data' => $rows->map->toArrayFlat()->values()]);
     }
 }

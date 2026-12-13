@@ -74,6 +74,8 @@ Route::prefix('v1/users')->middleware(['auth:sanctum', EnsureUser::class])->grou
     Route::get('bookings/rules', [BookingRulesController::class, 'show']);
 
     Route::get('address-search', [AddressController::class, 'search'])->middleware('throttle:60,1');
+
+    Route::get('our-work', [UserController::class, 'published']);
 });
 Route::get('v1/public/support-contacts', [UserController::class, 'contacts'])->middleware('throttle:60,1');
 Route::get('v1/public/social-links', [UserController::class, 'social'])->middleware('throttle:60,1');

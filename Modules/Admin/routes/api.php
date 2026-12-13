@@ -10,6 +10,7 @@ use Modules\Admin\Http\Controllers\AdminBookingPolicyController;
 use Modules\Admin\Http\Controllers\AdminChatController;
 use Modules\Admin\Http\Controllers\AdminController;
 use Modules\Admin\Http\Controllers\AdminNotificationController;
+use Modules\Admin\Http\Controllers\AdminOurWorkController;
 use Modules\Admin\Http\Controllers\AdminPaymentController;
 use Modules\Admin\Http\Controllers\AdminPayoutController;
 use Modules\Admin\Http\Controllers\AdminPayoutDetailsController;
@@ -213,6 +214,13 @@ Route::prefix('v1/admin')->group(function () {
             Route::post('{id}/image', [AdminPromoBannerController::class, 'uploadImage'])->middleware('permission:banners.update');
             Route::delete('{id}/image', [AdminPromoBannerController::class, 'removeImage'])->middleware('permission:banners.update');
             Route::delete('{id}', [AdminPromoBannerController::class, 'destroy'])->middleware('permission:banners.delete');
+        });
+        Route::prefix('our-work')->group(function () {
+            Route::get('/', [AdminOurWorkController::class, 'index'])->middleware('permission:banners.view');
+            Route::post('/', [AdminOurWorkController::class, 'store'])->middleware('permission:banners.create');
+            Route::patch('{id}', [AdminOurWorkController::class, 'update'])->middleware('permission:banners.update');
+            Route::post('{id}/{side}', [AdminOurWorkController::class, 'uploadPhoto'])->whereIn('side', ['before', 'after'])->middleware('permission:banners.update');
+            Route::delete('{id}', [AdminOurWorkController::class, 'destroy'])->middleware('permission:banners.delete');
         });
         Route::prefix('payouts')->group(function () {
             Route::get('/', [AdminPayoutController::class, 'index'])->middleware('permission:payouts.view');
