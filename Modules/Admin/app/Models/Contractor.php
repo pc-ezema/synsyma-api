@@ -27,6 +27,7 @@ class Contractor extends Model
     public const ID_TYPES = ['passport', 'drivers_licence', 'national_id'];
     public const BACKGROUND_STATUSES = ['not_started', 'in_progress', 'passed', 'failed'];
     public const SOCIAL_KEYS = ['instagram', 'facebook', 'linkedin', 'x', 'website'];
+    public const WORK_ELIGIBILITY = ['canadian_citizen', 'permanent_resident', 'work_permit', 'study_permit', 'refugee_work_authorization'];
 
     /** Bump this when the wording of the tax / background-check agreement changes. */
     public const CONSENT_VERSION = '2026-11';

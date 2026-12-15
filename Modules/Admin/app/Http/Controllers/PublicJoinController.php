@@ -61,6 +61,11 @@ class PublicJoinController extends Controller
             'documents.*.kind' => ['required', Rule::in(ContractorDocument::KINDS)],
             'documents.*.file' => ['required', 'file', 'max:5120'],
             'id_type' => ['required', Rule::in(Contractor::ID_TYPES)],
+            'work_eligibility' => [
+                'nullable',
+                Rule::requiredIf(fn () => $request->input('type') === 'individual' && $request->input('country') === 'CA'),
+                Rule::in(Contractor::WORK_ELIGIBILITY),
+            ],
             'background_consent' => ['accepted'],
             'tax_ack' => ['accepted'],
         ] + $this->verificationRules(), [
@@ -83,6 +88,10 @@ class PublicJoinController extends Controller
         }
 
         $data = $this->cleanContractorData($data);
+
+        if ($data['type'] !== 'individual' || $data['country'] !== 'CA') {
+            $data['work_eligibility'] = null;
+        }
 
         if (! $this->postalCodeIsValid($data['country'], $data['postal_code'])) {
             throw ValidationException::withMessages(['postal_code' => 'Enter a valid postal or ZIP code for the country.']);

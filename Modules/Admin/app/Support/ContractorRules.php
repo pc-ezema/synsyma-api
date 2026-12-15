@@ -38,6 +38,10 @@ trait ContractorRules
             'areas.*.city' => ['nullable', 'string', 'max:80'],
             'shifts' => ['sometimes', 'nullable', 'array', 'max:3'],
             'shifts.*' => ['string', Rule::in(array_keys(Contractor::SHIFTS))],
+            // only individuals in Canada have this
+            'work_eligibility' => ['sometimes', 'nullable', 'string', Rule::in([
+                'canadian_citizen', 'permanent_resident', 'work_permit', 'study_permit', 'refugee_work_authorization',
+            ])],
         ];
     }
 
@@ -74,6 +78,10 @@ trait ContractorRules
         // a company has no shifts
         if (($data['type'] ?? null) === 'company') {
             $data['shifts'] = [];
+        }
+        // work eligibility doesn't apply to companies or outside Canada
+        if (($data['type'] ?? null) === 'company' || (isset($data['country']) && $data['country'] !== 'CA')) {
+            $data['work_eligibility'] = null;
         }
 
         return $data;
