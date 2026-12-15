@@ -89,8 +89,9 @@ class Contractor extends Model
 
     /**
      * What is still missing before this contractor can be approved.
-     * A contractor is ready when: an ID file is on record, both agreements are given
-     * and the background check has passed.
+     * A contractor is ready when: an ID file is on record, consent to a background check
+     * is given and the background check has passed. The tax agreement is optional: it is
+     * still reported in 'checks', but it never blocks approval.
      */
     public function verification(): array
     {
@@ -111,7 +112,8 @@ class Contractor extends Model
             'background_consent' => 'consent to a background check',
             'background_check' => 'a passed background check',
         ];
-        $missing = collect($checks)->reject()->keys()->map(fn ($k) => $labels[$k])->values()->all();
+        $optional = ['tax_ack'];
+        $missing = collect($checks)->except($optional)->reject()->keys()->map(fn ($k) => $labels[$k])->values()->all();
 
         return ['ready' => $missing === [], 'missing' => $missing, 'checks' => $checks];
     }
