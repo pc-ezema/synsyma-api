@@ -155,6 +155,7 @@ class Contractor extends Model
             'documents' => $this->documents->map->toArrayFlat()->values(),
 
             'id_type' => $this->id_type,
+            'work_eligibility' => $this->work_eligibility,
             'social_links' => $this->social_links ?: new \stdClass(),
             'tax_ack_at' => $this->tax_ack_at?->toIso8601String(),
             'background_consent_at' => $this->background_consent_at?->toIso8601String(),
