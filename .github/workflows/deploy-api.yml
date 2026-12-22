@@ -19,7 +19,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: mbstring, pdo_mysql, bcmath, intl
+          extensions: mbstring, pdo_mysql, bcmath, intl, gd, exif
           coverage: none
 
       - name: Cache Composer
@@ -50,11 +50,15 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
 
+      # Anchored (leading /) so only the top-level folders are skipped.
+      # /storage/ keeps every uploaded file; /public/storage is the symlink that serves them.
+      # An excluded path is also protected from --delete on the server.
       - name: Upload files
         run: |
           rsync -az --delete \
-            --exclude='.env' --exclude='.git' --exclude='.github' \
-            --exclude='storage/' --exclude='tests/' --exclude='node_modules/' \
+            --exclude='/.env' --exclude='/.git' --exclude='/.github' \
+            --exclude='/storage/' --exclude='/public/storage' \
+            --exclude='/tests/' --exclude='/node_modules/' \
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ vars.API_PATH }}/
 
@@ -69,12 +73,15 @@ jobs:
             test -f .env || { echo "❌ No .env on server at $(pwd)"; exit 1; }
             "$PHP" -v
             "$PHP" -m | grep -qi pdo_mysql || { echo "❌ pdo_mysql extension missing"; exit 1; }
+            "$PHP" -m | grep -qi '^gd$' || echo "⚠️ GD extension missing: banner resizing will fail"
 
             # --- Ensure dirs that were excluded from rsync exist and are writable ---
             mkdir -p \
+              storage/app/public \
               storage/framework/views \
               storage/framework/sessions \
               storage/framework/cache/data \
+              storage/logs \
               bootstrap/cache
             chmod -R 775 storage bootstrap/cache
 
@@ -83,10 +90,15 @@ jobs:
 
             # --- Migrations ---
             "$PHP" artisan migrate --force --no-interaction
+            # Only keep this if every seeder is safe to run again and again.
             "$PHP" artisan db:seed --force --no-interaction
 
-            # --- Storage symlink (idempotent) ---
-            "$PHP" artisan storage:link || true
+            # --- Storage link: plain ln works even where PHP symlink() is disabled ---
+            if [ ! -e public/storage ]; then
+              ln -sfn "$(pwd)/storage/app/public" public/storage
+            fi
+            test -d public/storage || { echo "❌ public/storage link is missing"; exit 1; }
+            echo "Uploaded files on server: $(find storage/app/public -type f | wc -l)"
 
             # --- Warm caches LAST ---
             "$PHP" artisan config:cache
