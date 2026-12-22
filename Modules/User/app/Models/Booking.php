@@ -49,7 +49,7 @@ class Booking extends Model
         'base_price' => 'decimal:2', 'additional_hour_price' => 'decimal:2', 'subtotal' => 'decimal:2',
         'discount_total' => 'decimal:2', 'tax_total' => 'decimal:2', 'total' => 'decimal:2', 
         'quote_sent_at' => 'datetime', 'quote_expires_at' => 'datetime', 'quote_accepted_at' => 'datetime',
-        'problem_reported_at' => 'datetime',
+        'problem_reported_at' => 'datetime', 'photos_confirmed_at' => 'datetime',
     ];
 
     // Automatically generate when creating a new record
@@ -95,6 +95,11 @@ class Booking extends Model
     public function events(): HasMany
     {
         return $this->hasMany(BookingEvent::class, 'booking_id')->oldest();
+    }
+
+    public function photos(): HasMany
+    {
+        return $this->hasMany(BookingPhoto::class, 'booking_id')->orderBy('position');
     }
 
     public function review(): \Illuminate\Database\Eloquent\Relations\HasOne
@@ -217,6 +222,8 @@ class Booking extends Model
                 'review' => $this->review?->toArrayFlat($admin),
                 'can_review' => $this->status === 'completed' && $this->contractor_id !== null && ! $this->review,
                 'can_edit_review' => $this->review ? $this->review->canEdit() : false,
+                'photos' => $this->photos->map->toArrayFlat()->values(),
+                'photos_confirmed_at' => $this->photos_confirmed_at?->toIso8601String(),
             ];
         }
  

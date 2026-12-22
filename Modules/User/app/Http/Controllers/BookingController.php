@@ -14,6 +14,7 @@ use Modules\Admin\Models\PromoCode;
 use Modules\Admin\Models\Service;
 use Modules\User\Support\PriceCalculator;
 use Modules\Admin\Support\Promos;
+use Illuminate\Support\Facades\Storage;
 
 /** The signed-in customer's own bookings. */
 class BookingController extends Controller
@@ -84,10 +85,20 @@ class BookingController extends Controller
         $data = $request->validate([
             'service_id' => ['required', 'uuid'],
             'address_id' => ['required', 'uuid'],
-            'starts_at' => ['required', 'date'],       // ISO 8601 with offset, e.g. 2026-11-10T09:00:00-05:00
-            'timezone' => ['sometimes', 'nullable', 'timezone:all'], // e.g. America/Toronto. If missing, the offset in starts_at is used.
+            'starts_at' => ['required', 'date'],
+            'timezone' => ['sometimes', 'nullable', 'timezone:all'],
             'notes' => ['sometimes', 'nullable', 'string', 'max:1000'],
             'promo_code' => ['sometimes', 'nullable', 'string', 'max:40'],
+            'photos' => ['sometimes', 'array', 'max:6'],
+            'photos.*' => ['file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'photos_confirmed' => ['required_with:photos', 'accepted'],
+        ], [
+            'photos.max' => 'You can add up to 6 photos.',
+            'photos.*.mimes' => 'Photos must be JPG, PNG or WebP.',
+            'photos.*.max' => 'Each photo must be under 5 MB.',
+            'photos.*.file' => 'One of the photos could not be read. Please pick it again.',
+            'photos_confirmed.required_with' => 'Please confirm your photos are accurate.',
+            'photos_confirmed.accepted' => 'Please confirm your photos are accurate.',
         ]);
 
         $user = $request->user();
@@ -99,7 +110,7 @@ class BookingController extends Controller
 
         $tz = $data['timezone'] ?? Carbon::parse($data['starts_at'])->getTimezone()->getName(); // e.g. "-05:00" when only an offset is sent
         $start = $this->checkStart($data['starts_at'], $tz);
-        $booking = DB::transaction(function () use ($user, $service, $address, $data, $start, $tz) {
+        $booking = DB::transaction(function () use ($user, $service, $address, $data, $start, $tz, $request) {
             // Lock the code while we count its uses, so two people cannot take the last one together.
             if ($code = Promos::normalize($data['promo_code'] ?? null)) {
                 PromoCode::where('code', $code)->lockForUpdate()->first();
@@ -135,13 +146,26 @@ class BookingController extends Controller
                 'total' => $price['total'],
                 'promo_code' => $price['promo_code'],
                 'notes' => isset($data['notes']) ? trim($data['notes']) ?: null : null,
+                'photos_confirmed_at' => $request->hasFile('photos') ? now() : null,
             ]);
             $booking->log('created', 'customer', null, $booking->status, $price['promo_code'] ? 'Promo code ' . $price['promo_code'] . ' applied.' : null);
 
+            $saved = [];
+            try {
+                foreach (array_values($request->file('photos', [])) as $i => $file) {
+                    $path = $file->store("booking-photos/{$booking->id}", 'public');
+                    $saved[] = $path;
+                    $booking->photos()->create(['path' => $path, 'position' => $i]);
+                }
+            } catch (\Throwable $e) {
+                Storage::disk('public')->delete($saved);   // no orphan files if something fails
+                throw $e;
+            }
+            
             return $booking;
         });
 
-        return response()->json(['message' => 'Booking created.', 'data' => $booking->load('service', 'contractor', 'events', 'payments')->toArrayFlat(true)], 201);
+        return response()->json(['message' => 'Booking created.', 'data' => $booking->load('service', 'contractor', 'events', 'payments', 'photos')->toArrayFlat(true)], 201);
     }
 
     private function bookableService(string $id): Service

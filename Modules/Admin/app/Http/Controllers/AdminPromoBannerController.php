@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 use Modules\Admin\Models\PromoBanner;
 use Modules\Admin\Models\Service;
 use Modules\Admin\Models\ServiceCategory;
+use Modules\Admin\Support\BannerImage;
 use Modules\Admin\Support\Promos;
 
 /** Admin: home-screen banners. Guarded with can:banners.view / create / update / delete. */
@@ -50,9 +51,15 @@ class AdminPromoBannerController extends Controller
 
     public function uploadImage(Request $request, string $id): JsonResponse
     {
-        $request->validate(['image' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096']], ['image.max' => 'The photo must be 4 MB or smaller.']);
+        // Big photos are fine: they are shrunk to fit the 16:9 banner (1600 x 900) before saving.
+        $request->validate(['image' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240']], ['image.max' => 'The photo must be 10 MB or smaller.']);
         $banner = PromoBanner::findOrFail($id);
-        $banner->replaceImage($request->file('image'));
+        $fitted = BannerImage::fit($request->file('image'));
+        try {
+            $banner->replaceImage($fitted);
+        } finally {
+            @unlink($fitted->getRealPath());
+        }
 
         return response()->json(['message' => 'Photo saved.', 'data' => $banner->toArrayFlat()]);
     }
