@@ -72,8 +72,8 @@ class PublicJoinController extends Controller
             'agreed.accepted' => 'Please confirm the details are correct.',
             'background_consent.accepted' => 'You need to agree to a background check.',
             'tax_ack.accepted' => 'Please confirm you are responsible for your own taxes.',
-            'id_type.required' => 'Choose the type of ID.',
-            'documents.required' => 'Upload a government-approved photo ID.',
+            'id_type.required' => 'Choose a government-approved ID.',
+            'documents.required' => 'Upload your government-approved ID.',
             'documents.*.file.max' => 'Each file must be 5 MB or smaller.',
             'email.unique' => 'An application with this email already exists.',
         ]);
@@ -98,7 +98,7 @@ class PublicJoinController extends Controller
         }
         // A government-approved ID is needed from everyone (the owner's, for a company).
         if (! collect($request->input('documents', []))->contains(fn ($d) => ($d['kind'] ?? null) === 'id')) {
-            throw ValidationException::withMessages(['documents' => 'Upload a government-approved photo ID.']);
+            throw ValidationException::withMessages(['documents' => 'Upload your government-approved ID.']);
         }
 
         // Individuals also need a CV (a company is not asked for one).

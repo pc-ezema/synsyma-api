@@ -24,7 +24,18 @@ class Contractor extends Model
     public const TYPES = ['company', 'individual'];
     public const STATUSES = ['pending', 'approved', 'suspended', 'rejected'];
     public const COUNTRIES = ['CA' => 'Canada', 'US' => 'United States', 'GB' => 'United Kingdom'];
-    public const ID_TYPES = ['passport', 'drivers_licence', 'national_id'];
+    /** The government-approved ID an applicant picks (one). Keys are stored, labels are shown. */
+    public const ID_TYPE_LABELS = [
+        'passport' => 'Passport',
+        'drivers_licence' => "Driver's licence",
+        'national_id' => 'National ID card',
+        'citizenship_certificate' => 'Citizenship certificate',
+        'pr_card' => 'PR card (permanent resident)',
+        'study_permit' => 'Study permit',
+        'work_permit' => 'Work permit',
+        'refugee_clearance' => 'Refugee clearance',
+    ];
+    public const ID_TYPES = ['passport', 'drivers_licence', 'national_id', 'citizenship_certificate', 'pr_card', 'study_permit', 'work_permit', 'refugee_clearance'];
     public const BACKGROUND_STATUSES = ['not_started', 'in_progress', 'passed', 'failed'];
     public const SOCIAL_KEYS = ['instagram', 'facebook', 'linkedin', 'x', 'website'];
     public const WORK_ELIGIBILITY = ['canadian_citizen', 'permanent_resident', 'work_permit', 'study_permit', 'refugee_work_authorization'];
@@ -106,7 +117,7 @@ class Contractor extends Model
             'background_check' => $this->background_status === 'passed',
         ];
         $labels = [
-            'id' => 'a government-approved photo ID',
+            'id' => 'a government-approved ID',
             'cv' => 'a CV',
             'tax_ack' => 'the tax responsibility agreement',
             'background_consent' => 'consent to a background check',
@@ -157,6 +168,7 @@ class Contractor extends Model
             'documents' => $this->documents->map->toArrayFlat()->values(),
 
             'id_type' => $this->id_type,
+            'id_type_label' => self::ID_TYPE_LABELS[$this->id_type] ?? $this->id_type,
             'work_eligibility' => $this->work_eligibility,
             'social_links' => $this->social_links ?: new \stdClass(),
             'tax_ack_at' => $this->tax_ack_at?->toIso8601String(),
